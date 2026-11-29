@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePlus Medical Center — Compassionate Modern Healthcare</title>
+  <meta name="description" content="CarePlus Medical Center fictional hospital website for appointments, services, doctors, departments, and patient support.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav>
+    <div class="container nav-container">
+      <a class="logo" href="index.html"><i class="fas fa-heartbeat"></i> CarePlus</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="js-demo.html"><i class="fas fa-code"></i> JS Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="page-badge"><i class="fas fa-shield-alt"></i> Accredited Regional Medical Center</span>
+            <h1><span data-hospital="name">CarePlus Medical Center</span></h1>
+            <p class="hero-tagline"><i class="fas fa-quote-left"></i> Compassionate Care. Trusted Professionals. Better Health.</p>
+            <p>Delivering modern diagnostics, specialist consultations, and 24/7 emergency response across Cebu City. Schedule your visit online or browse our medical directories.</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="appointment.html"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+              <a class="btn btn-outline" href="doctors.html"><i class="fas fa-user-md"></i> Find a Doctor</a>
+              <button class="btn btn-emergency" id="openEmergencyBtn" type="button"><i class="fas fa-phone-alt"></i> Emergency Hotline</button>
+            </div>
+            <div class="hero-stats">
+              <div><span>24/7</span>Emergency Care</div>
+              <div><span>7</span>Specialized Units</div>
+              <div><span>200+</span>Inpatient Beds</div>
+            </div>
+          </div>
+          <div class="hero-side">
+            <i class="fas fa-ambulance"></i>
+            <h3>24/7 Emergency</h3>
+            <p style="font-size:1.75rem; font-weight:800; color:var(--danger); margin:4px 0;" data-hospital="emergencyNumber">911</p>
+            <p>North Wing Trauma Entrance · Direct Dispatch</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Patient Portal</span>
+          <h2 class="section-title">Explore the Hospital</h2>
+          <p class="section-subtitle">Quickly access our clinical departments, specialist rosters, outpatient services, and online appointment booking.</p>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="about.html">
+            <i class="fas fa-hospital"></i>
+            <h3>About CarePlus</h3>
+            <p>Learn about our medical mission, clinical quality standards, and patient-first philosophy.</p>
+            <div class="card-footer">
+              <span class="badge">Hospital Overview</span>
+              <span class="card-action-link">Read More <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="card" href="services.html">
+            <i class="fas fa-stethoscope"></i>
+            <h3>Medical Services</h3>
+            <p>Search outpatient consultations, diagnostic imaging, laboratory testing, and rehabilitation care.</p>
+            <div class="card-footer">
+              <span class="badge">7 Core Services</span>
+              <span class="card-action-link">Browse Services <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="card" href="doctors.html">
+            <i class="fas fa-user-md"></i>
+            <h3>Our Doctors</h3>
+            <p>Meet our board-certified specialists and check their weekly consultation schedules.</p>
+            <div class="card-footer">
+              <span class="badge">8 Specialists</span>
+              <span class="card-action-link">View Directory <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="card" href="appointment.html">
+            <i class="fas fa-calendar-check"></i>
+            <h3>Book Appointment</h3>
+            <p>Schedule an outpatient visit online with instant schedule validation and confirmation.</p>
+            <div class="card-footer">
+              <span class="badge">Online Booking</span>
+              <span class="card-action-link">Schedule Now <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="card" href="departments.html">
+            <i class="fas fa-building"></i>
+            <h3>Departments</h3>
+            <p>View our 7 specialized hospital units, assigned physicians, and direct extension numbers.</p>
+            <div class="card-footer">
+              <span class="badge">Unit Directory</span>
+              <span class="card-action-link">Explore Units <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="card" href="contact.html">
+            <i class="fas fa-envelope"></i>
+            <h3>Contact &amp; Location</h3>
+            <p>Get directions to our Cebu City campus, call the main desk, or send our team a message.</p>
+            <div class="card-footer">
+              <span class="badge">24/7 Support</span>
+              <span class="card-action-link">Get in Touch <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Centers of Excellence</span>
+          <h2 class="section-title">Featured Departments &amp; Services</h2>
+          <p class="section-subtitle">Comprehensive diagnostic and therapeutic care coordinated across our medical departments.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-icon-box"><i class="fas fa-heartbeat"></i></div>
+            <h3>Cardiology &amp; Heart Care</h3>
+            <p>ECG diagnostics, blood pressure monitoring, heart-health screening, and interventional cardiology consultations.</p>
+            <div class="card-footer">
+              <span class="badge">ext. 2201</span>
+              <a href="departments.html" class="card-action-link">Unit Info <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon-box"><i class="fas fa-child"></i></div>
+            <h3>Pediatrics &amp; Child Wellness</h3>
+            <p>Preventive check-ups, childhood immunizations, growth monitoring, and dedicated pediatric outpatient care.</p>
+            <div class="card-footer">
+              <span class="badge">ext. 3302</span>
+              <a href="departments.html" class="card-action-link">Unit Info <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon-box"><i class="fas fa-x-ray"></i></div>
+            <h3>Radiology &amp; Lab Diagnostics</h3>
+            <p>Digital X-ray, ultrasound, MRI, CT imaging, and full clinical pathology laboratory screening.</p>
+            <div class="card-footer">
+              <span class="badge">ext. 4403</span>
+              <a href="services.html" class="card-action-link">Services <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon-box"><i class="fas fa-user-md"></i></div>
+            <h3>General &amp; Surgical Care</h3>
+            <p>Primary care consultations, dermatology treatments, and minimally invasive laparoscopic surgery.</p>
+            <div class="card-footer">
+              <span class="badge">ext. 6605</span>
+              <a href="doctors.html" class="card-action-link">Specialists <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Medical Leadership</span>
+          <h2 class="section-title">Featured Specialists</h2>
+          <p class="section-subtitle">Experienced physicians dedicated to evidence-based medicine and attentive patient care.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="doctor-card-top">
+              <div class="doctor-avatar"><i class="fas fa-user-md"></i></div>
+              <span class="availability-tag"><span class="status-dot"></span> Mon, Wed 9AM-3PM</span>
+            </div>
+            <h3>Dr. John Santos</h3>
+            <p class="doctor-spec"><strong>Cardiologist</strong> · Cardiology</p>
+            <p class="doctor-bio">Expert in interventional cardiology and preventive heart-health diagnostics.</p>
+            <div class="card-footer">
+              <span class="badge">Cardiology</span>
+              <a href="appointment.html" class="card-action-link">Book Visit <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="doctor-card-top">
+              <div class="doctor-avatar"><i class="fas fa-user-md"></i></div>
+              <span class="availability-tag"><span class="status-dot"></span> Tue, Thu 10AM-4PM</span>
+            </div>
+            <h3>Dr. Maria Cruz</h3>
+            <p class="doctor-spec"><strong>Pediatrician</strong> · Pediatrics</p>
+            <p class="doctor-bio">Caring pediatrician with 15 years of experience in child wellness and immunization.</p>
+            <div class="card-footer">
+              <span class="badge">Pediatrics</span>
+              <a href="appointment.html" class="card-action-link">Book Visit <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="doctor-card-top">
+              <div class="doctor-avatar"><i class="fas fa-user-md"></i></div>
+              <span class="availability-tag"><span class="status-dot"></span> Wed, Fri 7AM-1PM</span>
+            </div>
+            <h3>Dr. Luis Tan</h3>
+            <p class="doctor-spec"><strong>Surgeon</strong> · Surgery</p>
+            <p class="doctor-bio">Specialist in general and minimally invasive laparoscopic surgical procedures.</p>
+            <div class="card-footer">
+              <span class="badge">Surgery</span>
+              <a href="appointment.html" class="card-action-link">Book Visit <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="page-banner">
+          <div>
+            <div class="page-badge"><i class="fas fa-life-ring"></i> Patient Assistance &amp; Urgent Care</div>
+            <h1>Need Immediate Medical Guidance?</h1>
+            <p class="page-lead">Our emergency unit operates 24/7 at <span data-hospital="address">123 Health Ave, Cebu City</span>. For non-urgent inquiries, consult our FAQ or reach our patient support desk at <strong data-hospital="phone">+63 (32) 123-4567</strong>.</p>
+            <div class="page-actions">
+              <a class="btn btn-primary" href="appointment.html"><i class="fas fa-calendar-check"></i> Book an Appointment</a>
+              <a class="btn btn-outline" href="faq.html"><i class="fas fa-circle-question"></i> Read Patient FAQ</a>
+              <a class="btn btn-outline" href="contact.html"><i class="fas fa-headset"></i> Contact Support</a>
+            </div>
+          </div>
+          <div class="page-banner-card">
+            <i class="fas fa-phone-volume"></i>
+            <h3>Emergency Dispatch</h3>
+            <p>Dial <strong data-hospital="emergencyNumber">911</strong> for 24/7 ambulance and trauma response.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="emergencyModal">
+    <div class="modal-content">
+      <h2><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> Emergency Hotline</h2>
+      <p>Call our 24/7 emergency trauma and ambulance desk immediately:</p>
+      <div class="emergency-number" data-hospital="emergencyNumber">911</div>
+      <p style="font-size:0.9rem; color:var(--muted);">Direct Line: <strong data-hospital="phone">+63 (32) 123-4567</strong> · <span data-hospital="address">123 Health Ave, Cebu City</span></p>
+      <p style="font-size:0.84rem; color:#666; margin-top:8px;">This is a fictional hospital project. In a real emergency, dial your local emergency number.</p>
+      <button class="btn btn-primary" id="closeEmergencyBtn" type="button" style="margin-top:16px;">Close Window</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-heartbeat"></i> <span data-hospital="name">CarePlus Medical Center</span></h3>
+          <p>Patient-centered healthcare, modern diagnostic services, and compassionate medical specialists serving the Cebu City community.</p>
+          <div class="footer-emergency-badge">
+            <i class="fas fa-ambulance"></i> 24/7 Emergency Hotline: <span data-hospital="emergencyNumber">911</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Medical Services</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Patient Resources</h4>
+          <ul class="footer-links">
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Location</a></li>
+            <li><a href="faq.html">Patient FAQ</a></li>
+            <li><a href="js-demo.html">JavaScript Concepts Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Information</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-pin"></i> <span data-hospital="address">123 Health Ave, Cebu City</span></li>
+            <li><i class="fas fa-phone"></i> <span data-hospital="phone">+63 (32) 123-4567</span></li>
+            <li><i class="fas fa-envelope"></i> <span data-hospital="email">info@careplus.ph</span></li>
+            <li><i class="fas fa-clock"></i> Open <span data-hospital="openingHours">24/7</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CarePlus Medical Center — Cross-Platform Development Final Activity.</p>
+        <div class="disclaimer">This website is for educational purposes only. It does not provide real medical advice or services.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

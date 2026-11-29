@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departments - CarePlus Medical Center</title>
+  <meta name="description" content="Explore the hospital departments at CarePlus Medical Center.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav>
+    <div class="container nav-container">
+      <a class="logo" href="index.html"><i class="fas fa-heartbeat"></i> CarePlus</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a class="active" href="departments.html">Departments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="js-demo.html"><i class="fas fa-code"></i> JS Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <section>
+      <div class="container">
+        <div class="page-banner">
+          <div>
+            <div class="page-badge"><i class="fas fa-building"></i> Hospital Units</div>
+            <h1>Clinical Departments</h1>
+            <p class="page-lead">Every hospital department has a dedicated clinical team, direct telephone extension, and assigned specialists so patients can navigate care with confidence.</p>
+            <div class="page-actions">
+              <a class="btn btn-primary" href="appointment.html"><i class="fas fa-calendar-check"></i> Book a Visit</a>
+              <a class="btn btn-outline" href="doctors.html"><i class="fas fa-user-md"></i> View Doctors</a>
+              <a class="btn btn-outline" href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+          </div>
+          <div class="page-banner-card">
+            <i class="fas fa-building"></i>
+            <h3>Department Guide</h3>
+            <p>Generated from the <code>departments</code> array built with <code>createDepartment()</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Unit Directory</span>
+          <h2 class="section-title">Department Directory</h2>
+          <p class="section-subtitle">Each department object tracks its assigned doctors and whether it accepts scheduled outpatient bookings or walk-in emergency care.</p>
+        </div>
+        <div id="deptContainer" class="grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-heartbeat"></i> <span data-hospital="name">CarePlus Medical Center</span></h3>
+          <p>Patient-centered healthcare, modern diagnostic services, and compassionate medical specialists serving the Cebu City community.</p>
+          <div class="footer-emergency-badge">
+            <i class="fas fa-ambulance"></i> 24/7 Emergency Hotline: <span data-hospital="emergencyNumber">911</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Medical Services</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Patient Resources</h4>
+          <ul class="footer-links">
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Location</a></li>
+            <li><a href="faq.html">Patient FAQ</a></li>
+            <li><a href="js-demo.html">JavaScript Concepts Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Information</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-pin"></i> <span data-hospital="address">123 Health Ave, Cebu City</span></li>
+            <li><i class="fas fa-phone"></i> <span data-hospital="phone">+63 (32) 123-4567</span></li>
+            <li><i class="fas fa-envelope"></i> <span data-hospital="email">info@careplus.ph</span></li>
+            <li><i class="fas fa-clock"></i> Open <span data-hospital="openingHours">24/7</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CarePlus Medical Center — Cross-Platform Development Final Activity.</p>
+        <div class="disclaimer">This website is for educational purposes only. It does not provide real medical advice or services.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

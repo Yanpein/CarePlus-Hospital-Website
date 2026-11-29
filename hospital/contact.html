@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - CarePlus Medical Center</title>
+  <meta name="description" content="Contact CarePlus Medical Center in Cebu City.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav>
+    <div class="container nav-container">
+      <a class="logo" href="index.html"><i class="fas fa-heartbeat"></i> CarePlus</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="js-demo.html"><i class="fas fa-code"></i> JS Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <section>
+      <div class="container">
+        <div class="page-banner">
+          <div>
+            <div class="page-badge"><i class="fas fa-headset"></i> Patient Support</div>
+            <h1>Contact CarePlus</h1>
+            <p class="page-lead">Reach our main hospital desk, emergency dispatch, or outpatient inquiry team. The contact details below are populated directly from the shared <code>HospitalManager</code> Singleton.</p>
+            <div class="page-actions">
+              <a class="btn btn-primary" href="appointment.html"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+              <a class="btn btn-outline" href="faq.html"><i class="fas fa-circle-question"></i> Read FAQ</a>
+            </div>
+          </div>
+          <div class="page-banner-card">
+            <i class="fas fa-headset"></i>
+            <h3>Always Open</h3>
+            <p>Hospital campus and emergency desk open <strong data-hospital="openingHours">24/7</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Get in Touch</span>
+          <h2 class="section-title">Contact Information &amp; Inquiry Form</h2>
+          <p class="section-subtitle">Call our switchboard for department extensions or send a message using the inquiry form.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card">
+            <h3><i class="fas fa-hospital"></i> <span data-hospital="name">CarePlus Medical Center</span></h3>
+            <p>All contact details below are synchronized across the website through our shared <code>hospital</code> object and <code>HospitalManager</code> Singleton.</p>
+            <!-- These values are filled in by script.js from the shared HospitalManager (Singleton) -->
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <i class="fas fa-map-pin"></i>
+                <div>
+                  <strong>Hospital Address</strong>
+                  <span data-hospital="address">123 Health Ave, Cebu City</span>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <strong>Main Switchboard</strong>
+                  <span data-hospital="phone">+63 (32) 123-4567</span>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <strong>Patient Support Email</strong>
+                  <span data-hospital="email">info@careplus.ph</span>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                  <strong>Operating Hours</strong>
+                  <span>Open <span data-hospital="openingHours">24/7</span> (Outpatient Clinics Mon–Fri)</span>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-ambulance"></i>
+                <div>
+                  <strong>24/7 Emergency Hotline</strong>
+                  <span data-hospital="emergencyNumber" style="color:var(--danger); font-weight:800;">911</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="card" novalidate>
+            <h3><i class="fas fa-paper-plane"></i> Send a Message</h3>
+            <p>Have a question about our services, billing, or specialist schedules? Send us a message below.</p>
+            <div class="form-group">
+              <label for="contactName">Your Name *</label>
+              <input type="text" id="contactName" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address *</label>
+              <input type="email" id="contactEmail" placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="contactMsg">Message *</label>
+              <textarea id="contactMsg" placeholder="How can our patient support team help you?" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+            <div id="contactError" class="error-msg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-heartbeat"></i> <span data-hospital="name">CarePlus Medical Center</span></h3>
+          <p>Patient-centered healthcare, modern diagnostic services, and compassionate medical specialists serving the Cebu City community.</p>
+          <div class="footer-emergency-badge">
+            <i class="fas fa-ambulance"></i> 24/7 Emergency Hotline: <span data-hospital="emergencyNumber">911</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Medical Services</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Patient Resources</h4>
+          <ul class="footer-links">
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Location</a></li>
+            <li><a href="faq.html">Patient FAQ</a></li>
+            <li><a href="js-demo.html">JavaScript Concepts Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Information</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-pin"></i> <span data-hospital="address">123 Health Ave, Cebu City</span></li>
+            <li><i class="fas fa-phone"></i> <span data-hospital="phone">+63 (32) 123-4567</span></li>
+            <li><i class="fas fa-envelope"></i> <span data-hospital="email">info@careplus.ph</span></li>
+            <li><i class="fas fa-clock"></i> Open <span data-hospital="openingHours">24/7</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CarePlus Medical Center — Cross-Platform Development Final Activity.</p>
+        <div class="disclaimer">This website is for educational purposes only. It does not provide real medical advice or services.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

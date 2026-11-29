@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment - CarePlus Medical Center</title>
+  <meta name="description" content="Book an outpatient appointment at CarePlus Medical Center.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav>
+    <div class="container nav-container">
+      <a class="logo" href="index.html"><i class="fas fa-heartbeat"></i> CarePlus</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a class="active" href="appointment.html">Appointment</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="js-demo.html"><i class="fas fa-code"></i> JS Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <section>
+      <div class="container">
+        <div class="page-banner">
+          <div>
+            <div class="page-badge"><i class="fas fa-calendar-check"></i> Online Scheduling</div>
+            <h1>Appointment Booking</h1>
+            <p class="page-lead">Request an outpatient consultation below. The form checks doctor availability, creates an appointment object via <code>createAppointment()</code>, and stores it through the shared <code>HospitalManager</code> Singleton.</p>
+            <div class="page-actions">
+              <a class="btn btn-outline" href="doctors.html"><i class="fas fa-user-md"></i> Check Doctor Schedules</a>
+              <a class="btn btn-outline" href="services.html"><i class="fas fa-stethoscope"></i> Browse Services</a>
+            </div>
+          </div>
+          <div class="page-banner-card">
+            <i class="fas fa-calendar-check"></i>
+            <h3>Instant Validation</h3>
+            <p>Validates patient details, department, doctor schedule, and duplicate time slots.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Outpatient Request</span>
+          <h2 class="section-title">Book an Appointment</h2>
+          <p class="section-subtitle">Complete all required fields (*). Choosing a department automatically filters the preferred doctor list.</p>
+        </div>
+
+        <div class="appointment-layout">
+          <div class="appointment-form-card">
+            <form id="appointmentForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="patName">Patient Full Name *</label>
+                  <input type="text" id="patName" placeholder="e.g. Juan Dela Cruz">
+                </div>
+                <div class="form-group">
+                  <label for="patAge">Age (Years) *</label>
+                  <input type="number" id="patAge" min="1" max="120" placeholder="e.g. 30">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="patContact">Contact Number *</label>
+                  <input type="text" id="patContact" placeholder="e.g. 0917 123 4567">
+                </div>
+                <div class="form-group">
+                  <label for="patEmail">Email Address *</label>
+                  <input type="email" id="patEmail" placeholder="e.g. patient@example.com">
+                </div>
+              </div>
+              <div class="form-row">
+                <!-- Department and doctor options are added by script.js from the departments and doctors arrays -->
+                <div class="form-group">
+                  <label for="patDept">Department *</label>
+                  <select id="patDept"><option value="">Select</option></select>
+                </div>
+                <div class="form-group">
+                  <label for="patDoctor">Preferred Doctor</label>
+                  <select id="patDoctor"><option value="">Any</option></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="patDate">Preferred Date *</label>
+                  <input type="date" id="patDate">
+                </div>
+                <!-- Time slots are added by script.js from the appointmentSlots array -->
+                <div class="form-group">
+                  <label for="patTime">Preferred Time Slot *</label>
+                  <select id="patTime"><option value="">Select</option></select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="patReason">Reason for Visit / Symptoms</label>
+                <textarea id="patReason" rows="2" placeholder="Brief reason for visit or consultation notes (optional)"></textarea>
+              </div>
+              <p class="demo-notice"><i class="fas fa-info-circle"></i> <strong>Demo Notice:</strong> Appointments are saved locally in your browser (<code>localStorage</code>) for academic demonstration and are not transmitted to any external hospital server. Do not enter real patient health data.</p>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Submit Appointment</button>
+              <div id="apptError" class="error-msg"></div>
+            </form>
+          </div>
+
+          <div class="appointment-sidebar">
+            <div id="apptConfirmation" style="display:none;" class="confirmation-card">
+              <h3><i class="fas fa-check-circle" style="color:var(--primary);"></i> Booking Confirmation</h3>
+              <div id="apptDetails"></div>
+              <p style="margin-top:10px;"><span class="badge">Appointment #<span id="apptCountDisplay">1</span></span></p>
+            </div>
+
+            <div class="appointment-info-card">
+              <h3><i class="fas fa-clock"></i> Consultation Schedule Guide</h3>
+              <ul class="info-list">
+                <li><i class="fas fa-user-md"></i> <span><strong>Dr. John Santos (Cardiology):</strong> Mon, Wed · 9AM–3PM</span></li>
+                <li><i class="fas fa-user-md"></i> <span><strong>Dr. Carla Mendoza (Cardiology):</strong> Tue, Fri · 8AM–2PM</span></li>
+                <li><i class="fas fa-user-md"></i> <span><strong>Dr. Maria Cruz (Pediatrics):</strong> Tue, Thu · 10AM–4PM</span></li>
+                <li><i class="fas fa-user-md"></i> <span><strong>Dr. Ana Reyes (Dermatology):</strong> Mon, Fri · 8AM–2PM</span></li>
+                <li><i class="fas fa-user-md"></i> <span><strong>Dr. Luis Tan (Surgery):</strong> Wed, Fri · 7AM–1PM</span></li>
+                <li><i class="fas fa-user-md"></i> <span><strong>Dr. Paolo Garcia (General Med):</strong> Mon, Tue, Thu · 8AM–4PM</span></li>
+                <li><i class="fas fa-user-md"></i> <span><strong>Dr. Elena Ramos (Radiology):</strong> Tue, Thu · 9AM–3PM</span></li>
+              </ul>
+            </div>
+
+            <div class="appointment-info-card">
+              <h3><i class="fas fa-clipboard-check"></i> Before Your Visit</h3>
+              <ul class="info-list">
+                <li><i class="fas fa-id-card"></i> <span>Bring a valid ID and any previous diagnostic results.</span></li>
+                <li><i class="fas fa-hourglass-half"></i> <span>Arrive 15 minutes before your selected time slot.</span></li>
+                <li><i class="fas fa-ambulance"></i> <span>For urgent trauma care, walk into our 24/7 Emergency Unit or dial <strong data-hospital="emergencyNumber">911</strong>.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Singleton Storage</span>
+          <h2 class="section-title">Saved Appointments (Demo)</h2>
+          <p class="section-subtitle">Managed by <code>HospitalManager.getInstance()</code> and persisted in <code>localStorage</code>.</p>
+        </div>
+        <p id="appointmentSummary" class="result-count"></p>
+        <div id="appointmentList" class="grid-3"></div>
+        <div class="flex" style="margin-top:24px; margin-bottom:0;">
+          <button type="button" class="btn btn-outline" id="clearAppointmentsBtn"><i class="fas fa-trash"></i> Clear Demo Appointments</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-heartbeat"></i> <span data-hospital="name">CarePlus Medical Center</span></h3>
+          <p>Patient-centered healthcare, modern diagnostic services, and compassionate medical specialists serving the Cebu City community.</p>
+          <div class="footer-emergency-badge">
+            <i class="fas fa-ambulance"></i> 24/7 Emergency Hotline: <span data-hospital="emergencyNumber">911</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Medical Services</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Patient Resources</h4>
+          <ul class="footer-links">
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Location</a></li>
+            <li><a href="faq.html">Patient FAQ</a></li>
+            <li><a href="js-demo.html">JavaScript Concepts Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Information</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-pin"></i> <span data-hospital="address">123 Health Ave, Cebu City</span></li>
+            <li><i class="fas fa-phone"></i> <span data-hospital="phone">+63 (32) 123-4567</span></li>
+            <li><i class="fas fa-envelope"></i> <span data-hospital="email">info@careplus.ph</span></li>
+            <li><i class="fas fa-clock"></i> Open <span data-hospital="openingHours">24/7</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CarePlus Medical Center — Cross-Platform Development Final Activity.</p>
+        <div class="disclaimer">This website is for educational purposes only. It does not provide real medical advice or services.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

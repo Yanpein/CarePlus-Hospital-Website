@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Concepts Demo - CarePlus Medical Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav>
+    <div class="container nav-container">
+      <a class="logo" href="index.html"><i class="fas fa-heartbeat"></i> CarePlus</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointment.html">Appointment</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a class="active" href="js-demo.html"><i class="fas fa-code"></i> JS Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <section>
+      <div class="container">
+        <div class="page-banner">
+          <div>
+            <div class="page-badge"><i class="fas fa-code"></i> Interactive Learning Dashboard</div>
+            <h1>JavaScript Concepts in Action</h1>
+            <p class="page-lead">This dashboard demonstrates the six required JavaScript topics: <strong>Variables, Objects, Arrays, Functions, the Factory Pattern, and the Singleton Pattern</strong>. Every interactive test below executes the exact same <code>script.js</code> code that powers the CarePlus hospital pages.</p>
+            <div class="page-actions">
+              <a class="btn btn-primary" href="doctors.html"><i class="fas fa-user-md"></i> Doctors Page</a>
+              <a class="btn btn-outline" href="appointment.html"><i class="fas fa-calendar-check"></i> Appointment Page</a>
+            </div>
+          </div>
+          <div class="page-banner-card">
+            <i class="fas fa-terminal"></i>
+            <h3>Presentation Guide</h3>
+            <p>Open <code>script.js</code> and search for <strong>TOPIC 1</strong> through <strong>TOPIC 6</strong>.</p>
+          </div>
+        </div>
+
+        <div class="topic-jump-bar" aria-label="Jump to JavaScript topics">
+          <a href="#topic-1"><i class="fas fa-box"></i> 1. Variables</a>
+          <a href="#topic-2"><i class="fas fa-cube"></i> 2. Objects</a>
+          <a href="#topic-3"><i class="fas fa-list"></i> 3. Arrays</a>
+          <a href="#topic-4"><i class="fas fa-gears"></i> 4. Functions</a>
+          <a href="#topic-5"><i class="fas fa-industry"></i> 5. Factory Pattern</a>
+          <a href="#topic-6"><i class="fas fa-lock"></i> 6. Singleton Pattern</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ⭐ TOPIC 1: VARIABLES                                          -->
+    <!-- ============================================================ -->
+    <section id="topic-1">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Topic 1 · script.js (Lines 33–62)</span>
+          <h2 class="section-title"><i class="fas fa-box" style="color:var(--accent);"></i> 1. Variables (const, let, var)</h2>
+          <p class="section-subtitle">Variables store hospital data. <code>const</code> is for constants that cannot be reassigned, <code>let</code> is for block-scoped values that change, and <code>var</code> is the legacy function-scoped declaration.</p>
+        </div>
+
+        <pre class="code-example demo-wide"><span class="code-label">Example Code from script.js (Topic 1)</span>const hospitalName = 'CarePlus Medical Center';  // const → cannot be reassigned
+const emergencyNumber = '911';
+let appointmentCount = 0;                        // let → updates when an appointment is booked
+let selectedDepartment = 'all';                  // let → updates when filtering doctors
+var siteVersion = '2.0';                         // var → function-scoped (legacy demonstration)</pre>
+
+        <div class="panel-grid">
+          <div class="card">
+            <h3>const hospitalName</h3>
+            <p id="demo-hospital-name" class="demo-value">…</p>
+            <span class="badge">string · const</span>
+          </div>
+          <div class="card">
+            <h3>const emergencyNumber</h3>
+            <p id="demo-emergency" class="demo-value">…</p>
+            <span class="badge">string · const</span>
+          </div>
+          <div class="card">
+            <h3>let appointmentCount</h3>
+            <p id="demo-appt-count" class="demo-value">…</p>
+            <span class="badge">number · let</span>
+          </div>
+          <div class="card">
+            <h3>let isHospitalOpen</h3>
+            <p id="demo-is-open" class="demo-value">…</p>
+            <span class="badge">boolean · let</span>
+          </div>
+          <div class="card">
+            <h3>let selectedDepartment</h3>
+            <p id="demo-selected-dept" class="demo-value">…</p>
+            <span class="badge">string · let</span>
+          </div>
+          <div class="card">
+            <h3>var siteVersion</h3>
+            <p id="demo-site-version" class="demo-value">…</p>
+            <span class="badge">string · var</span>
+          </div>
+        </div>
+
+        <div class="panel-grid mt-20">
+          <div class="card">
+            <h3><i class="fas fa-flask"></i> Interactive Test: const vs let</h3>
+            <p>Attempts to reassign <code>const hospitalName</code> (throws a <code>TypeError</code>) and reassigns <code>let selectedDepartment</code>.</p>
+            <button class="btn btn-primary" id="demoConstBtn" type="button"><i class="fas fa-play"></i> Run const vs let</button>
+            <pre id="demo-const-output" class="demo-output"></pre>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-code-branch"></i> Interactive Test: var vs let Scope</h3>
+            <p>Declares a <code>var</code> and a <code>let</code> inside an <code>if (true) { ... }</code> block, then checks which one leaks outside the block.</p>
+            <button class="btn btn-primary" id="demoScopeBtn" type="button"><i class="fas fa-play"></i> Run Scope Test</button>
+            <pre id="demo-scope-output" class="demo-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ⭐ TOPIC 2: OBJECTS                                            -->
+    <!-- ============================================================ -->
+    <section id="topic-2">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Topic 2 · script.js (Lines 66–95)</span>
+          <h2 class="section-title"><i class="fas fa-cube" style="color:var(--accent);"></i> 2. Objects (Properties &amp; Methods)</h2>
+          <p class="section-subtitle">An object groups related properties and methods as key–value pairs. The website uses the <code>hospital</code> object plus Doctor, Department, and Appointment objects.</p>
+        </div>
+
+        <pre class="code-example demo-wide"><span class="code-label">Example Code from script.js (Topic 2)</span>const hospital = {
+  name: hospitalName,
+  location: 'Cebu City',
+  address: hospitalAddress,
+  phone: hospitalPhone,
+  openingHours: '24/7',
+  getInfo() { return `${this.name} · ${this.location} · ${this.openingHours}`; }
+};</pre>
+
+        <div class="panel-grid">
+          <div class="card">
+            <h3><i class="fas fa-hospital"></i> The <code>hospital</code> Object</h3>
+            <p>Live properties and method output read from <code>hospital</code>:</p>
+            <div id="demo-hospital-object"></div>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-user-md"></i> Doctor Object Inspector</h3>
+            <p>Inspects <code>doctors[0]</code> (<code>id</code>, <code>name</code>, <code>specialization</code>, <code>department</code>, <code>availability</code>) and calls its <code>getSchedule()</code> and <code>isAvailable()</code> methods.</p>
+            <button class="btn btn-primary" id="demoDoctorObjBtn" type="button"><i class="fas fa-play"></i> Show Doctor Object</button>
+            <pre id="demo-object-output" class="demo-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ⭐ TOPIC 3: ARRAYS                                             -->
+    <!-- ============================================================ -->
+    <section id="topic-3">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Topic 3 · script.js (Lines 99–146)</span>
+          <h2 class="section-title"><i class="fas fa-list" style="color:var(--accent);"></i> 3. Arrays &amp; Array Methods</h2>
+          <p class="section-subtitle">Arrays store ordered lists of doctors, departments, services, FAQs, and appointment time slots. Test <code>forEach()</code>, <code>map()</code>, <code>filter()</code>, <code>find()</code>, and <code>push()</code> below.</p>
+        </div>
+
+        <pre class="code-example demo-wide"><span class="code-label">Example Code from script.js (Topic 3)</span>const appointmentSlots = ['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00'];
+const doctors = [];      // populated with push() + createDoctor()
+// Array methods used across the website:
+doctors.forEach(...);  doctors.map(...);  doctors.filter(...);  doctors.find(...);  doctors.push(...);</pre>
+
+        <div class="card demo-wide">
+          <h3><i class="fas fa-sliders-h"></i> Run Array Methods on the <code>doctors</code> Array</h3>
+          <p>Click any method below to execute it on the live <code>doctors</code> array and inspect the returned result:</p>
+          <div class="demo-controls">
+            <button class="btn btn-primary" type="button" data-array-demo="forEach"><i class="fas fa-play"></i> forEach()</button>
+            <button class="btn btn-primary" type="button" data-array-demo="map"><i class="fas fa-play"></i> map()</button>
+            <button class="btn btn-primary" type="button" data-array-demo="push"><i class="fas fa-plus"></i> push()</button>
+          </div>
+          <div class="demo-controls">
+            <select id="demoArrayDept" aria-label="Department for filter()"></select>
+            <button class="btn btn-primary" type="button" data-array-demo="filter"><i class="fas fa-filter"></i> filter() by Department</button>
+          </div>
+          <div class="demo-controls">
+            <input type="text" id="demoFindName" class="search-box" placeholder="Doctor name, e.g. Reyes" value="Reyes" aria-label="Doctor name for find()">
+            <button class="btn btn-primary" type="button" data-array-demo="find"><i class="fas fa-search"></i> find() by Name</button>
+          </div>
+          <pre id="demo-array-output" class="demo-output"></pre>
+        </div>
+
+        <p class="demo-intro" style="margin-top:28px;">
+          <strong>Live Array Rendering (<code>services.map()</code>):</strong> <span id="demo-array-length" class="demo-value">…</span>
+        </p>
+        <div id="demo-services-list" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ⭐ TOPIC 4: FUNCTIONS                                          -->
+    <!-- ============================================================ -->
+    <section id="topic-4">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Topic 4 · script.js (Lines 150–610)</span>
+          <h2 class="section-title"><i class="fas fa-gears" style="color:var(--accent);"></i> 4. Reusable Functions</h2>
+          <p class="section-subtitle">Functions accept parameters, process hospital logic, return values, and update the DOM. Call the functions below to see their return values live.</p>
+        </div>
+
+        <pre class="code-example demo-wide"><span class="code-label">Example Code from script.js (Topic 4)</span>function searchDoctor(keyword, doctorList = doctors) {
+  const search = keyword.trim().toLowerCase();
+  return doctorList.filter((doctor) =&gt;
+    doctor.name.toLowerCase().includes(search) ||
+    doctor.specialization.toLowerCase().includes(search) ||
+    doctor.department.toLowerCase().includes(search)
+  );
+}</pre>
+
+        <div class="panel-grid">
+          <div class="card">
+            <h3>greetPatient(name)</h3>
+            <p>Takes a patient name parameter and returns a formatted welcome string.</p>
+            <button class="btn btn-primary" id="demoGreetBtn" type="button"><i class="fas fa-play"></i> Call greetPatient()</button>
+            <p id="demo-greet-output" class="function-output"></p>
+          </div>
+          <div class="card">
+            <h3>calculateAge(birthYear)</h3>
+            <p>Takes a birth year parameter and returns the calculated age.</p>
+            <button class="btn btn-primary" id="demoAgeBtn" type="button"><i class="fas fa-calculator"></i> Call calculateAge(1995)</button>
+            <p id="demo-age-output" class="function-output"></p>
+          </div>
+          <div class="card">
+            <h3>countDoctors()</h3>
+            <p>Returns the current number of doctor objects in the <code>doctors</code> array.</p>
+            <button class="btn btn-primary" id="demoCountBtn" type="button"><i class="fas fa-user-md"></i> Call countDoctors()</button>
+            <p id="demo-count-output" class="function-output"></p>
+          </div>
+        </div>
+
+        <div class="panel-grid mt-20">
+          <div class="card">
+            <h3>searchDoctor(keyword)</h3>
+            <p>Calls the exact search function used on the Doctors page and returns matching doctors.</p>
+            <div class="demo-controls">
+              <input type="text" id="demoSearchInput" class="search-box" placeholder="e.g. cardio" value="cardio" aria-label="Keyword for searchDoctor()">
+              <button class="btn btn-primary" id="demoSearchBtn" type="button"><i class="fas fa-search"></i> Call searchDoctor()</button>
+            </div>
+            <pre id="demo-search-output" class="demo-output"></pre>
+          </div>
+          <div class="card">
+            <h3>validateAppointment(data)</h3>
+            <p>Passes sample invalid form data into the Appointment page's validator and returns the array of error messages.</p>
+            <button class="btn btn-primary" id="demoValidateBtn" type="button"><i class="fas fa-clipboard-check"></i> Call validateAppointment()</button>
+            <pre id="demo-validate-output" class="demo-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ⭐ TOPIC 5: FACTORY PATTERN                                    -->
+    <!-- ============================================================ -->
+    <section id="topic-5">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Topic 5 · script.js (Lines 613–770)</span>
+          <h2 class="section-title"><i class="fas fa-industry" style="color:var(--accent);"></i> 5. Factory Pattern</h2>
+          <p class="section-subtitle">Factory functions (<code>createDoctor</code>, <code>createDepartment</code>, <code>createAppointment</code>) build and return objects with a consistent structure, automatic IDs, default values, and helper methods.</p>
+        </div>
+
+        <pre class="code-example demo-wide"><span class="code-label">Example Code from script.js (Topic 5)</span>function createDoctor(name, specialization, department, availability, bio) {
+  return {
+    id: nextDoctorId++,
+    name, specialization, department, availability, bio,
+    getSchedule() { ... },
+    isAvailable(dayName, hour) { ... }
+  };
+}</pre>
+
+        <div class="card demo-wide">
+          <h3><i class="fas fa-cogs"></i> Test the Three Hospital Factory Functions</h3>
+          <p>Enter values and click <code>createDoctor()</code> multiple times to observe the auto-incrementing <code>id</code> and identical object keys, or test <code>createDepartment()</code> and <code>createAppointment()</code>:</p>
+          <div class="demo-controls">
+            <input type="text" id="demoFactName" class="search-box" placeholder="Doctor name" value="Dr. Sample Cruz" aria-label="Doctor name">
+            <input type="text" id="demoFactSpec" class="search-box" placeholder="Specialization" value="Neurologist" aria-label="Specialization">
+            <select id="demoFactDept" aria-label="Department"></select>
+          </div>
+          <div class="demo-controls">
+            <button class="btn btn-primary" id="demoFactDoctorBtn" type="button"><i class="fas fa-user-md"></i> createDoctor()</button>
+            <button class="btn btn-primary" id="demoFactDeptBtn" type="button"><i class="fas fa-building"></i> createDepartment()</button>
+            <button class="btn btn-primary" id="demoFactApptBtn" type="button"><i class="fas fa-calendar-check"></i> createAppointment()</button>
+          </div>
+          <pre id="demo-factory-output" class="demo-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- ⭐ TOPIC 6: SINGLETON PATTERN                                  -->
+    <!-- ============================================================ -->
+    <section id="topic-6">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Topic 6 · script.js (Lines 773–877)</span>
+          <h2 class="section-title"><i class="fas fa-lock" style="color:var(--accent);"></i> 6. Singleton Pattern</h2>
+          <p class="section-subtitle"><code>HospitalManager</code> ensures only one shared instance exists across the entire application to manage hospital details and saved appointments.</p>
+        </div>
+
+        <pre class="code-example demo-wide"><span class="code-label">Example Code from script.js (Topic 6)</span>class HospitalManager {
+  static instance = null;
+  constructor() {
+    if (HospitalManager.instance) return HospitalManager.instance;
+    this.info = hospital;
+    this.appointments = [];
+    HospitalManager.instance = this;
+  }
+  static getInstance() {
+    if (!HospitalManager.instance) new HospitalManager();
+    return HospitalManager.instance;
+  }
+}</pre>
+
+        <div class="card demo-wide">
+          <h3><i class="fas fa-check-double"></i> Verify Singleton Instance Equality</h3>
+          <p>Requests the manager three times — twice via <code>HospitalManager.getInstance()</code> and once via <code>new HospitalManager()</code> — and checks strict equality (<code>===</code>):</p>
+          <button class="btn btn-primary" id="demoSingletonBtn" type="button"><i class="fas fa-play"></i> Verify HospitalManager Singleton</button>
+          <pre id="demo-singleton-output" class="demo-output"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-heartbeat"></i> <span data-hospital="name">CarePlus Medical Center</span></h3>
+          <p>Patient-centered healthcare, modern diagnostic services, and compassionate medical specialists serving the Cebu City community.</p>
+          <div class="footer-emergency-badge">
+            <i class="fas fa-ambulance"></i> 24/7 Emergency Hotline: <span data-hospital="emergencyNumber">911</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Medical Services</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="departments.html">Departments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Patient Resources</h4>
+          <ul class="footer-links">
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact &amp; Location</a></li>
+            <li><a href="faq.html">Patient FAQ</a></li>
+            <li><a href="js-demo.html">JavaScript Concepts Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Information</h4>
+          <ul class="footer-contact-list">
+            <li><i class="fas fa-map-pin"></i> <span data-hospital="address">123 Health Ave, Cebu City</span></li>
+            <li><i class="fas fa-phone"></i> <span data-hospital="phone">+63 (32) 123-4567</span></li>
+            <li><i class="fas fa-envelope"></i> <span data-hospital="email">info@careplus.ph</span></li>
+            <li><i class="fas fa-clock"></i> Open <span data-hospital="openingHours">24/7</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CarePlus Medical Center — Cross-Platform Development Final Activity.</p>
+        <div class="disclaimer">This website is for educational purposes only. It does not provide real medical advice or services.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
